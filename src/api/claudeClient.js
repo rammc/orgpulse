@@ -16,6 +16,7 @@ export async function callClaude({
   systemPrompt,
   userMessage,
   maxTokens = 1024,
+  effort,
   timeoutMs = 30000,
 }) {
   if (!apiKey) throw new ClaudeApiError('API key not configured', { type: 'config' });
@@ -35,6 +36,7 @@ export async function callClaude({
       body: JSON.stringify({
         model,
         max_tokens: maxTokens,
+        ...(effort && { output_config: { effort } }),
         system: systemPrompt,
         messages: [{ role: 'user', content: userMessage }],
       }),
@@ -53,7 +55,12 @@ export async function callClaude({
     }
 
     const data = await response.json();
-    const text = data.content?.[0]?.text;
+    if (data.stop_reason === 'refusal')
+      throw new ClaudeApiError('Claude declined this request', { type: 'refusal' });
+    if (data.stop_reason === 'max_tokens')
+      throw new ClaudeApiError('Response was cut off', { type: 'max_tokens' });
+    // Thinking blocks can precede the text block.
+    const text = data.content?.find((block) => block.type === 'text')?.text;
     if (!text) throw new ClaudeApiError('Empty response from API', { type: 'parse' });
 
     return { text, model: data.model, usage: data.usage };

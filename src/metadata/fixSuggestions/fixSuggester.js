@@ -1,8 +1,9 @@
 import { callClaude } from '../../api/claudeClient.js';
 
 const MODELS = {
-  haiku: 'claude-haiku-4-5-20251001',
-  sonnet: 'claude-sonnet-4-5-20250929',
+  haiku: { id: 'claude-haiku-4-5-20251001', maxTokens: 1024 },
+  // Thinking is always on for this model and counts toward max_tokens.
+  sonnet: { id: 'claude-sonnet-5-6', maxTokens: 16000, effort: 'low', timeoutMs: 120000 },
 };
 
 const PATTERN_INFO = {
@@ -99,12 +100,13 @@ Generate a fix suggestion following the required response structure.`;
 }
 
 export async function generateFixSuggestion({ finding, apiKey, model = 'haiku' }) {
+  const { id, ...options } = MODELS[model] || MODELS.haiku;
   const result = await callClaude({
     apiKey,
-    model: MODELS[model] || MODELS.haiku,
+    model: id,
     systemPrompt: SYSTEM_PROMPT,
     userMessage: buildUserMessage(finding),
-    maxTokens: 1024,
+    ...options,
   });
   return {
     text: result.text,

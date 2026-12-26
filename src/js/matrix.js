@@ -384,7 +384,7 @@ function openDetailPanel(cellId) {
   }
 
   // Recommendation filtering
-  let recsHtml = '';
+  let recsHtml;
   if (hasScore && cellScore.matchedSignals.length > 0) {
     const filtered = filterRecommendations(data, cellScore.matchedSignals);
     const countLabel = `<div class="recs-count">${filtered.relevant.length} of ${filtered.totalCount} recommendations relevant to detected signals</div>`;
