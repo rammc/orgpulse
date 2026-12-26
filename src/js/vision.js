@@ -77,8 +77,10 @@ export async function analyzeWithVision(imageFile, onProgress = () => {}) {
       'anthropic-dangerous-direct-browser-access': 'true',
     },
     body: JSON.stringify({
-      model: 'claude-sonnet-4-5-20250929',
-      max_tokens: 4096,
+      model: 'claude-sonnet-5-6',
+      // Thinking is always on for this model and counts toward max_tokens.
+      max_tokens: 16000,
+      output_config: { effort: 'low' },
       system: `You are an expert Salesforce Performance Engineer analyzing a Scale Center Org Performance screenshot.
 
 CRITICAL LAYOUT KNOWLEDGE:
@@ -157,6 +159,12 @@ Return ONLY valid JSON matching the provided schema.`,
   }
 
   const data = await response.json();
+  if (data.stop_reason === 'refusal') {
+    throw new Error('API_ERROR: Claude declined to analyze this screenshot');
+  }
+  if (data.stop_reason === 'max_tokens') {
+    throw new Error('API_ERROR: Claude response was cut off before it was complete');
+  }
   const textContent = data.content?.find((c) => c.type === 'text');
 
   if (!textContent) {
