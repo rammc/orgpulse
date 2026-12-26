@@ -28,14 +28,14 @@
   "author": "Christopher Ramm",
   "license": "MIT",
   "dependencies": {
-    "tesseract.js": "^5.1.1"
+    "tesseract.js": "^7.0.0"
   },
   "devDependencies": {
-    "@eslint/js": "^9.39.4",
-    "eslint": "^9.14.0",
-    "jsdom": "^29.1.1",
-    "prettier": "^3.4.2",
-    "vite": "^6.3.2",
-    "vitest": "^4.1.4"
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "jsdom": "^31.3.0",
+    "prettier": "^3.10.3",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
   }
 }
