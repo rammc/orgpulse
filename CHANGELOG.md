@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed (2026-12-26)
+- Deep Mode and Sonnet fix suggestions use Claude Sonnet 5.6. Refused and cut-off answers show a clear error.
+- Tesseract.js 7, Vite 8, Vitest 5, ESLint 10, and current GitHub Actions on Node 24
+- CI also runs the unit tests
+- Dependabot sends one bundled update a month
+- Documentation matches the per-tile text recognition and the English recommendations
+
+### Fixed (2026-12-26)
+- Deep Mode and "Regenerate with Sonnet" failed because Claude Sonnet 4.5 was retired on November 30, 2026
+- All known vulnerabilities in the dependencies
+
 ### Added
 - Initial project bootstrap
 - Phase 1: Tesseract.js OCR for counter extraction
